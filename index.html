@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invideo AI SHS Bedtime Stories 2017-2020 Studio</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Mammoth.js for .docx Parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              bg: '#080811',
+              card: '#121324',
+              accent: '#8b5cf6',
+              neonBlue: '#00f0ff',
+              neonPink: '#ff007f',
+              neonGreen: '#00ff66'
+            }
+          },
+          animation: {
+            'rainbow-glow': 'rainbowGlow 5s infinite ease-in-out',
+            'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            rainbowGlow: {
+              '0%, 100%': { 
+                backgroundPosition: '0% 50%',
+                filter: 'drop-shadow(0 0 8px rgba(255,0,127,0.7))'
+              },
+              '50%': { 
+                backgroundPosition: '100% 50%',
+                filter: 'drop-shadow(0 0 12px rgba(0,240,255,0.9))'
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #080811;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Animated 5s Rainbow Gradient Highlighter */
+    mark.rainbow-highlight {
+      background: linear-gradient(270deg, #ff007f, #9d00ff, #00f0ff, #00ff66, #ffea00, #ff007f);
+      background-size: 400% 400%;
+      animation: rainbowGlow 5s ease-in-out infinite;
+      color: #ffffff !important;
+      text-shadow: 0px 1px 3px rgba(0,0,0,0.8);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    mark.rainbow-highlight:hover {
+      transform: scale(1.02);
+      outline: 2px solid #ffffff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f101d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26294a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8b5cf6;
+    }
+
+    /* Glassmorphic Effects */
+    .glass-panel {
+      background: rgba(18, 19, 36, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-panel-glow {
+      background: rgba(18, 19, 36, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+    }
+
+    /* Content Editor Styling */
+    #editor-content {
+      min-height: 400px;
+      outline: none;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    #editor-content:focus {
+      outline: none;
+    }
+
+    #editor-content p {
+      margin-bottom: 1.25rem;
+    }
+
+    /* Neon Pulsing Border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(90deg, #ff007f, #00f0ff, #00ff66, #ff007f);
+      background-size: 300% 300%;
+      border-radius: inherit;
+      z-index: -1;
+      animation: rainbowGlow 5s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    [contenteditable="true"] {
+      cursor: text;
+    }
+    [contenteditable="false"] {
+      cursor: default;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header / Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-purple-900/30 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Title & Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+          <i data-lucide="book-open-check" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold bg-gradient-to-r from-pink-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">
+            Invideo AI SHS Bedtime Stories
+          </h1>
+          <p class="text-xs text-purple-400/80 tracking-wider">2017-2020 DIGITAL ARCHIVE STUDIO</p>
+        </div>
+      </div>
+
+      <!-- Lock Status & Mode Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Lock Status Indicator Badge -->
+        <div id="lock-status-badge" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border bg-red-950/40 border-red-500/40 text-red-400">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span id="lock-status-text">LOCKED (Read-Only)</span>
+        </div>
+
+        <!-- Lock/Unlock Master Button -->
+        <button id="btn-toggle-lock" onclick="handleLockToggle()" class="px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-gradient-to-r from-purple-900/80 to-slate-900 hover:from-purple-800 hover:to-slate-800 border border-purple-500/40 text-purple-200 transition-all hover:scale-105 active:scale-95 shadow-md">
+          <i data-lucide="key" class="w-4 h-4 text-amber-400"></i>
+          <span id="btn-lock-text">Unlock Admin</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+
+    <!-- Top Action Grid: File Import & AI Narration Bar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Import Card (.doc / .docx) -->
+      <div class="lg:col-span-5 glass-panel rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-24 h-24 bg-purple-600/10 rounded-full blur-2xl"></div>
+        
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold tracking-wider text-purple-300 flex items-center gap-2">
+              <i data-lucide="file-up" class="w-4 h-4 text-cyan-400"></i> DOCUMENT IMPORT (.doc / .docx)
+            </h2>
+            <span class="text-[10px] bg-purple-900/50 text-purple-300 px-2 py-0.5 rounded border border-purple-700/50">Mammoth Parser</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Upload Word documents (.doc/.docx). Auto-extracts exact document titles and converts content into the interactive editor.
+          </p>
+        </div>
+
+        <div>
+          <label for="file-input" class="group cursor-pointer flex flex-col items-center justify-center border-2 border-dashed border-purple-500/30 hover:border-cyan-400/60 bg-purple-950/20 hover:bg-purple-900/30 rounded-xl p-4 transition-all duration-300 text-center">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-purple-400 group-hover:text-cyan-300 group-hover:scale-110 transition-transform mb-2"></i>
+            <span class="text-xs font-medium text-purple-200 group-hover:text-white">Click or Drop .docx File Here</span>
+            <span class="text-[10px] text-slate-400 mt-1">Extracts Real Title & Formatted Story Content</span>
+          </label>
+          <input type="file" id="file-input" accept=".docx,.doc" class="hidden" onchange="handleFileUpload(event)">
+        </div>
+      </div>
+
+      <!-- AI Narration Control Card -->
+      <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold tracking-wider text-purple-300 flex items-center gap-2">
+              <i data-lucide="bot" class="w-4 h-4 text-pink-400"></i> AI VOICE NARRATION CONTROL
+            </h2>
+            <span id="confirm-badge" class="text-[10px] bg-amber-950/60 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded flex items-center gap-1">
+              <i data-lucide="alert-circle" class="w-3 h-3"></i> Unconfirmed
+            </span>
+          </div>
+
+          <!-- Controls Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <!-- Voice Selector -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Select AI Voice</label>
+              <select id="voice-select" class="w-full bg-slate-900/90 border border-purple-500/30 rounded-lg px-2.5 py-1.5 text-xs text-purple-200 focus:outline-none focus:border-cyan-400">
+                <option value="">Loading speech engine...</option>
+              </select>
+            </div>
+
+            <!-- Speech Rate Slider -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1 flex justify-between">
+                <span>Speed / Rate</span>
+                <span id="rate-val" class="text-cyan-400">1.0x</span>
+              </label>
+              <input type="range" id="rate-slider" min="0.5" max="2" value="1" step="0.1" oninput="document.getElementById('rate-val').innerText = this.value + 'x'" class="w-full accent-pink-500 cursor-pointer">
+            </div>
+
+            <!-- Pitch Slider -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1 flex justify-between">
+                <span>Tone / Pitch</span>
+                <span id="pitch-val" class="text-pink-400">1.0</span>
+              </label>
+              <input type="range" id="pitch-slider" min="0.5" max="1.5" value="1" step="0.1" oninput="document.getElementById('pitch-val').innerText = this.value" class="w-full accent-cyan-400 cursor-pointer">
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirm & Play Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-900/30">
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="chk-confirm" onchange="toggleConfirmReading()" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer">
+            <label for="chk-confirm" class="text-xs font-semibold text-cyan-300 cursor-pointer select-none">
+              Confirm Story Ready for AI Narration
+            </label>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-play-narration" onclick="startNarrator()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition-transform active:scale-95 disabled:opacity-50">
+              <i data-lucide="play" class="w-4 h-4"></i> Read Story
+            </button>
+            <button onclick="stopNarrator()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 border border-slate-700 transition-colors">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i> Stop
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Story Editor Workspace -->
+    <div class="glass-panel-glow rounded-2xl p-6 relative flex flex-col gap-4">
+      
+      <!-- Editor Header & Toolbar -->
+      <div class="flex flex-wrap items-center justify-between pb-4 border-b border-purple-900/40 gap-4">
+        
+        <!-- Editable Document Title Display -->
+        <div class="flex-1 min-w-[280px]">
+          <div class="text-[10px] uppercase font-bold text-cyan-400 tracking-wider mb-1 flex items-center gap-1">
+            <i data-lucide="file-text" class="w-3 h-3"></i> Active Bedtime Story Document Title
+          </div>
+          <input type="text" id="document-title" value="Senior High School Bedtime Story (2017-2020 Vol. 1)" class="w-full bg-slate-900/80 border border-purple-500/30 rounded-lg px-3 py-1.5 text-lg font-bold text-white focus:outline-none focus:border-cyan-400 transition-colors" readonly onchange="autoSaveCurrentState()" placeholder="Document Title...">
+        </div>
+
+        <!-- Editor Instructions & Highlight Status -->
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <div class="text-xs font-semibold text-pink-400 flex items-center justify-end gap-1">
+              <span class="inline-block w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+              5s Rainbow Glow Highlighter
+            </div>
+            <div class="text-[10px] text-slate-400">Highlight: Select text + Left-Click</div>
+          </div>
+
+          <button onclick="clearAllHighlights()" id="btn-clear-highlights" class="px-3 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/40 text-red-300 text-xs font-semibold flex items-center gap-1.5 transition-all disabled:opacity-40" disabled>
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Clear Highlights
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Editable Content Container -->
+      <div class="relative bg-slate-950/60 rounded-xl p-5 border border-purple-900/30 min-h-[420px]">
+        
+        <!-- Rainbow Overlay Indicator -->
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-3 pb-2 border-b border-slate-800/80">
+          <span class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span id="save-status" class="text-slate-400 text-xs">Auto-saved to LocalStorage</span>
+          </span>
+          <span class="text-[11px] text-purple-400">Master Code Lock: <code class="bg-purple-950 px-1 py-0.5 rounded border border-purple-800">codegeas</code></span>
+        </div>
+
+        <!-- Content Area -->
+        <div id="editor-content" contenteditable="false" onmouseup="applyRainbowHighlight()" oninput="autoSaveCurrentState()" class="text-slate-200">
+          <h2>Chapter 1: The Midnight Cyber Echoes (2017)</h2>
+          <p>Once upon a time in Senior High School, between the school years of 2017 and 2020, late-night study sessions turned into legendary bedtime stories. The glow of monitors illuminated endless possibilities as algorithms woven into dreams began to whisper stories of future technology.</p>
+          <p>Highlight any line in this paragraph by left-clicking after selecting text. The color smoothly cycles through a custom 5-second ease-in-out glowing rainbow transition, permanently persisting in your browser memory!</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons Footer -->
+      <div class="flex flex-wrap items-center justify-between pt-2 gap-4">
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
+          <span>Permanent Realtime Storage: <strong class="text-emerald-300">ACTIVE</strong></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Download Edit Button -->
+          <button onclick="downloadEditedDocument()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-2 border border-slate-700 transition-all active:scale-95">
+            <i data-lucide="download" class="w-4 h-4 text-cyan-400"></i> Download Doc HTML
+          </button>
+
+          <!-- Publish Story Button -->
+          <button onclick="publishCurrentStory()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-600 hover:from-pink-500 hover:to-cyan-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-purple-500/25 transition-all hover:scale-105 active:scale-95">
+            <i data-lucide="send" class="w-4 h-4"></i> Publish & Save to History
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Published History Section -->
+    <div class="glass-panel rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-purple-900/30">
+        <div class="flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-purple-400"></i>
+          <h3 class="text-base font-bold text-white tracking-wide">PUBLISHED BEDTIME STORIES HISTORY</h3>
+        </div>
+        <span id="history-count" class="text-xs bg-purple-950 text-purple-300 border border-purple-700/50 px-2.5 py-0.5 rounded-full font-medium">0 Stories Archived</span>
+      </div>
+
+      <!-- History List -->
+      <div id="history-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Dynamic History Cards will render here -->
+        <div class="col-span-full text-center py-8 text-slate-500 text-xs italic">
+          No published bedtime stories found in history yet. Click "Publish & Save to History" above to archive.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Password Unlock Modal -->
+  <div id="password-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-panel-glow max-w-md w-full rounded-2xl p-6 border border-purple-500/40 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+      
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i> ADMIN ACCESS VERIFICATION
+        </div>
+        <button onclick="closePasswordModal()" class="text-slate-400 hover:text-white text-xs">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 mb-4">
+        Please enter the Master Admin Password to unlock permanent document editing, text typing, and highlight erasing permissions.
+      </p>
+
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Master Password</label>
+          <input type="password" id="input-password" placeholder="Enter security code..." class="w-full bg-slate-900 border border-purple-500/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400 tracking-widest">
+          <p id="password-error" class="text-[11px] text-red-400 mt-1 hidden flex items-center gap-1">
+            <i data-lucide="x-circle" class="w-3 h-3"></i> Invalid Master Password. Access Denied.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold shadow-lg shadow-purple-500/30">
+            Authenticate Unlock
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Audio Synthesizer & Logic Scripts -->
+  <script>
+    // --- Application State ---
+    let isAdminUnlocked = false;
+    let isConfirmedForNarration = false;
+    let synth = window.speechSynthesis;
+    let currentUtterance = null;
+    let audioCtx = null;
+
+    // --- Web Audio API Sfx Synthesizer ---
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSoundEffect(type) {
+      try {
+        initAudioContext();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, now);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'highlight') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'unlock') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'lock') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(400, now);
+          osc.frequency.exponentialRampToValueAtTime(200, now + 0.15);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'publish') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.2);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        }
+      } catch (e) {
+        console.log('Web Audio error:', e);
+      }
+    }
+
+    // --- Init & Page Load ---
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      loadVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = loadVoices;
+      }
+      
+      // Load saved state from LocalStorage
+      loadSavedState();
+      renderHistory();
+    });
+
+    // --- Voice Selector ---
+    function loadVoices() {
+      const voiceSelect = document.getElementById('voice-select');
+      const voices = synth.getVoices();
+      voiceSelect.innerHTML = '';
+
+      if (voices.length === 0) {
+        const option = document.createElement('option');
+        option.textContent = 'Default System Voice';
+        voiceSelect.appendChild(option);
+        return;
+      }
+
+      voices.forEach((voice, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        if (voice.default) option.selected = true;
+        voiceSelect.appendChild(option);
+      });
+    }
+
+    // --- Lock / Unlock System (Master Password: codegeas) ---
+    function handleLockToggle() {
+      playSoundEffect('click');
+      if (isAdminUnlocked) {
+        // Lock system
+        isAdminUnlocked = false;
+        applyLockState();
+        playSoundEffect('lock');
+      } else {
+        // Open password prompt modal
+        document.getElementById('input-password').value = '';
+        document.getElementById('password-error').classList.add('hidden');
+        document.getElementById('password-modal').classList.remove('hidden');
+      }
+    }
+
+    function closePasswordModal() {
+      playSoundEffect('click');
+      document.getElementById('password-modal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const pass = document.getElementById('input-password').value;
+      if (pass === 'codegeas') {
+        isAdminUnlocked = true;
+        closePasswordModal();
+        applyLockState();
+        playSoundEffect('unlock');
+      } else {
+        document.getElementById('password-error').classList.remove('hidden');
+        playSoundEffect('lock');
+      }
+    }
+
+    function applyLockState() {
+      const badge = document.getElementById('lock-status-badge');
+      const badgeText = document.getElementById('lock-status-text');
+      const btnText = document.getElementById('btn-lock-text');
+      const titleInput = document.getElementById('document-title');
+      const editor = document.getElementById('editor-content');
+      const clearBtn = document.getElementById('btn-clear-highlights');
+
+      if (isAdminUnlocked) {
+        badge.className = "px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border bg-emerald-950/40 border-emerald-500/40 text-emerald-400 animate-pulse";
+        badgeText.innerText = "UNLOCKED (Admin Edit & Highlight Mode)";
+        btnText.innerText = "Lock Admin";
+        
+        titleInput.removeAttribute('readonly');
+        editor.setAttribute('contenteditable', 'true');
+        clearBtn.removeAttribute('disabled');
+      } else {
+        badge.className = "px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border bg-red-950/40 border-red-500/40 text-red-400";
+        badgeText.innerText = "LOCKED (Read-Only)";
+        btnText.innerText = "Unlock Admin";
+        
+        titleInput.setAttribute('readonly', 'true');
+        editor.setAttribute('contenteditable', 'false');
+        clearBtn.setAttribute('disabled', 'true');
+      }
+    }
+
+    // --- Interactive 5s Rainbow Highlighter ---
+    function applyRainbowHighlight() {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+      const range = selection.getRangeAt(0);
+      const editor = document.getElementById('editor-content');
+
+      // Check if selection is within editor
+      if (!editor.contains(range.commonAncestorContainer)) return;
+
+      const selectedText = selection.toString().trim();
+      if (selectedText.length === 0) return;
+
+      // Wrap selection in animated mark element
+      const mark = document.createElement('mark');
+      mark.className = 'rainbow-highlight';
+      mark.title = 'Click to erase highlight (Admin Unlocked)';
+      mark.setAttribute('onclick', 'handleHighlightClick(event, this)');
+      
+      try {
+        range.surroundContents(mark);
+        selection.removeAllRanges();
+        playSoundEffect('highlight');
+        autoSaveCurrentState();
+      } catch (e) {
+        console.log('Complex selection wrap fallback:', e);
+      }
+    }
+
+    function handleHighlightClick(event, element) {
+      event.stopPropagation();
+      if (!isAdminUnlocked) {
+        alert('Highlight removal is locked! Unlock admin mode using password "codegeas" to erase highlights.');
+        return;
+      }
+
+      playSoundEffect('click');
+      const parent = element.parentNode;
+      while (element.firstChild) {
+        parent.insertBefore(element.firstChild, element);
+      }
+      parent.removeChild(element);
+      autoSaveCurrentState();
+    }
+
+    function clearAllHighlights() {
+      if (!isAdminUnlocked) return;
+      playSoundEffect('click');
+      const editor = document.getElementById('editor-content');
+      const highlights = editor.querySelectorAll('mark.rainbow-highlight');
+      highlights.forEach(h => {
+        const parent = h.parentNode;
+        while (h.firstChild) {
+          parent.insertBefore(h.firstChild, h);
+        }
+        parent.removeChild(h);
+      });
+      autoSaveCurrentState();
+    }
+
+    // --- File Import & Auto-Title Extraction ---
+    function handleFileUpload(event) {
+      playSoundEffect('click');
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const arrayBuffer = e.target.result;
+
+        mammoth.convertToHtml({ arrayBuffer: arrayBuffer })
+          .then(function(result) {
+            let html = result.value;
+            if (!html || html.trim() === '') {
+              html = `<p>${result.messages.map(m => m.message).join('<br>') || 'Empty Document Content'}</p>`;
+            }
+
+            // Inject into editor
+            const editor = document.getElementById('editor-content');
+            editor.innerHTML = html;
+
+            // Extract True Title from document (First Heading or First Non-Empty Line)
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            let extractedTitle = "";
+
+            const h1 = tempDiv.querySelector('h1, h2, h3');
+            if (h1 && h1.innerText.trim()) {
+              extractedTitle = h1.innerText.trim();
+            } else {
+              const firstP = tempDiv.querySelector('p');
+              if (firstP && firstP.innerText.trim()) {
+                extractedTitle = firstP.innerText.trim().substring(0, 60);
+              }
+            }
+
+            if (!extractedTitle) {
+              extractedTitle = file.name.replace(/\.[^/.]+$/, "");
+            }
+
+            // Set true extracted title
+            document.getElementById('document-title').value = extractedTitle;
+            autoSaveCurrentState();
+            
+            // Re-bind click handlers for imported elements if any mark tags exist
+            editor.querySelectorAll('mark.rainbow-highlight').forEach(m => {
+              m.setAttribute('onclick', 'handleHighlightClick(event, this)');
+            });
+
+            alert(`Document uploaded successfully!\nExtracted Title: "${extractedTitle}"`);
+          })
+          .catch(function(err) {
+            console.error(err);
+            alert('Error parsing docx file: ' + err.message);
+          });
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+
+    // --- Speech Synthesis Narrator Workflow ---
+    function toggleConfirmReading() {
+      playSoundEffect('click');
+      const chk = document.getElementById('chk-confirm');
+      const badge = document.getElementById('confirm-badge');
+      isConfirmedForNarration = chk.checked;
+
+      if (isConfirmedForNarration) {
+        badge.className = "text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded flex items-center gap-1";
+        badge.innerHTML = '<i data-lucide="check-circle" class="w-3 h-3"></i> Ready for AI Speech';
+      } else {
+        badge.className = "text-[10px] bg-amber-950/60 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded flex items-center gap-1";
+        badge.innerHTML = '<i data-lucide="alert-circle" class="w-3 h-3"></i> Unconfirmed';
+      }
+      lucide.createIcons();
+    }
+
+    function startNarrator() {
+      playSoundEffect('click');
+      if (!isConfirmedForNarration) {
+        alert('Narration Blocked!\n\nPlease check the "Confirm Story Ready for AI Narration" box before playing the AI voice narration.');
+        return;
+      }
+
+      const editor = document.getElementById('editor-content');
+      const textToRead = editor.innerText || editor.textContent;
+
+      if (!textToRead.trim()) {
+        alert('Editor is empty. Upload or type a story to read.');
+        return;
+      }
+
+      synth.cancel(); // Stop any active speech
+
+      currentUtterance = new SpeechSynthesisUtterance(textToRead);
+      const voiceIndex = document.getElementById('voice-select').value;
+      const voices = synth.getVoices();
+      
+      if (voices[voiceIndex]) {
+        currentUtterance.voice = voices[voiceIndex];
+      }
+
+      currentUtterance.rate = parseFloat(document.getElementById('rate-slider').value);
+      currentUtterance.pitch = parseFloat(document.getElementById('pitch-slider').value);
+
+      synth.speak(currentUtterance);
+    }
+
+    function stopNarrator() {
+      playSoundEffect('click');
+      if (synth) {
+        synth.cancel();
+      }
+    }
+
+    // --- Persistence (LocalStorage Auto-Save) ---
+    function autoSaveCurrentState() {
+      const state = {
+        title: document.getElementById('document-title').value,
+        content: document.getElementById('editor-content').innerHTML,
+        lastUpdated: new Date().toLocaleString()
+      };
+      localStorage.setItem('invideo_shs_story_active', JSON.stringify(state));
+
+      const status = document.getElementById('save-status');
+      status.innerText = `Auto-saved at ${new Date().toLocaleTimeString()}`;
+      status.classList.add('text-emerald-400');
+      setTimeout(() => status.classList.remove('text-emerald-400'), 1500);
+    }
+
+    function loadSavedState() {
+      const saved = localStorage.getItem('invideo_shs_story_active');
+      if (saved) {
+        try {
+          const state = JSON.parse(saved);
+          if (state.title) document.getElementById('document-title').value = state.title;
+          if (state.content) {
+            const editor = document.getElementById('editor-content');
+            editor.innerHTML = state.content;
+            // Reattach dynamic click listener onto mark tags
+            editor.querySelectorAll('mark.rainbow-highlight').forEach(m => {
+              m.setAttribute('onclick', 'handleHighlightClick(event, this)');
+            });
+          }
+        } catch (e) {
+          console.error("Error loading saved state", e);
+        }
+      }
+    }
+
+    // --- Publishing & History Management ---
+    function publishCurrentStory() {
+      playSoundEffect('publish');
+      const title = document.getElementById('document-title').value.trim() || 'Untitled Bedtime Story';
+      const content = document.getElementById('editor-content').innerHTML;
+      const textOnly = document.getElementById('editor-content').innerText;
+      
+      // Real-time timestamp
+      const timestamp = new Date().toLocaleString('en-US', {
+        month: '2-digit',
+        day: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      const historyItem = {
+        id: 'story_' + Date.now(),
+        title: title,
+        content: content,
+        previewText: textOnly.substring(0, 120) + '...',
+        timestamp: timestamp
+      };
+
+      let history = JSON.parse(localStorage.getItem('invideo_shs_history') || '[]');
+      history.unshift(historyItem);
+      localStorage.setItem('invideo_shs_history', JSON.stringify(history));
+
+      renderHistory();
+      alert(`Story Published & Saved to History!\n\nTitle: ${title}\nTimestamp: ${timestamp}`);
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-container');
+      const countBadge = document.getElementById('history-count');
+      const history = JSON.parse(localStorage.getItem('invideo_shs_history') || '[]');
+
+      countBadge.innerText = `${history.length} Stories Archived`;
+
+      if (history.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-8 text-slate-500 text-xs italic">
+            No published bedtime stories found in history yet. Click "Publish & Save to History" above to archive.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = history.map(item => `
+        <div class="glass-panel p-4 rounded-xl border border-purple-800/30 flex flex-col justify-between gap-3 hover:border-cyan-400/50 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <h4 class="text-sm font-bold text-white line-clamp-1">${escapeHtml(item.title)}</h4>
+              <span class="text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800/50 px-2 py-0.5 rounded shrink-0">Published</span>
+            </div>
+            <div class="text-[10px] text-purple-400 font-mono mb-2">${item.timestamp}</div>
+            <p class="text-xs text-slate-300 line-clamp-3">${escapeHtml(item.previewText)}</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-purple-900/30">
+            <button onclick="loadFromHistory('${item.id}')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Load
+            </button>
+            <button onclick="downloadHistoryItem('${item.id}')" class="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function loadFromHistory(id) {
+      playSoundEffect('click');
+      const history = JSON.parse(localStorage.getItem('invideo_shs_history') || '[]');
+      const item = history.find(h => h.id === id);
+      if (item) {
+        document.getElementById('document-title').value = item.title;
+        const editor = document.getElementById('editor-content');
+        editor.innerHTML = item.content;
+        
+        editor.querySelectorAll('mark.rainbow-highlight').forEach(m => {
+          m.setAttribute('onclick', 'handleHighlightClick(event, this)');
+        });
+        
+        autoSaveCurrentState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function downloadHistoryItem(id) {
+      playSoundEffect('click');
+      const history = JSON.parse(localStorage.getItem('invideo_shs_history') || '[]');
+      const item = history.find(h => h.id === id);
+      if (item) {
+        exportAsHtmlDocument(item.title, item.content);
+      }
+    }
+
+    // --- Document Download Helper ---
+    function downloadEditedDocument() {
+      playSoundEffect('click');
+      const title = document.getElementById('document-title').value || 'Bedtime_Story';
+      const content = document.getElementById('editor-content').innerHTML;
+      exportAsHtmlDocument(title, content);
+    }
+
+    function exportAsHtmlDocument(title, content) {
+      const fullHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; background-color: #0f101d; color: #e2e8f0; line-height: 1.8; }
+    h1 { color: #00f0ff; }
+    mark.rainbow-highlight {
+      background: linear-gradient(270deg, #ff007f, #9d00ff, #00f0ff, #00ff66, #ffea00, #ff007f);
+      background-size: 400% 400%;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <div>${content}</div>
+</body>
+</html>`;
+
+      const blob = new Blob([fullHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
